@@ -38,44 +38,15 @@ Dự án tập trung giải quyết các vấn đề thường gặp trong một
 
 ## 🏗️ 2. Kiến trúc hệ thống
 
-Hệ thống được chia thành hai luồng xử lý độc lập. Batch phục vụ dữ liệu lịch sử; Streaming tiếp nhận các thay đổi từ PostgreSQL mô phỏng. Hai luồng được chuẩn hóa trước khi hợp nhất tại BigQuery Gold Mart.
+Hệ thống được thiết kế với hai luồng xử lý độc lập. **Batch Pipeline** phục vụ xử lý dữ liệu lịch sử từ NYC TLC, trong khi **Streaming CDC Pipeline (PoC)** tiếp nhận các thay đổi dữ liệu từ PostgreSQL mô phỏng.
 
-```mermaid
-flowchart LR
-  subgraph SRC["Nguồn dữ liệu"]
-    T["NYC TLC Parquet<br/>Yellow / Green Taxi"]
-    Z["Taxi Zone Lookup"]
-    W["Open-Meteo"]
-    H["Nager.Date"]
-    PG["Cloud SQL PostgreSQL<br/>(mô phỏng)"]
-  end
+Dữ liệu từ hai luồng được chuẩn hóa và tích hợp tại BigQuery Gold Mart theo mô hình Star Schema, sau đó được sử dụng để xây dựng các báo cáo phân tích trên Looker Studio.
 
-  subgraph BATCH["Batch Pipeline"]
-    B["Cloud Storage<br/>Bronze"] --> S["Dataproc Serverless<br/>PySpark - Silver"]
-    S --> ST["BigQuery<br/>Staging"]
-    ST --> GE["Great Expectations"]
-    GE --> DBT["dbt run + dbt test"]
-  end
+![NYC Taxi Data Engineering Architecture](images/architecture.png)
 
-  subgraph STREAM["Streaming CDC - PoC"]
-    DS["Datastream"] --> AV["Cloud Storage<br/>Avro"]
-    AV --> EV["Eventarc"]
-    EV --> CR["Cloud Run<br/>cdc-publisher"]
-    CR --> PS["Pub/Sub"]
-    PS --> DF["Dataflow<br/>Apache Beam"]
-    DF --> RT["BigQuery<br/>Realtime"]
-    DF -. "Sự kiện lỗi" .-> ERR["realtime_taxi_errors"]
-  end
-
-  T --> B
-  Z --> B
-  W --> B
-  H --> B
-  PG --> DS
-  RT --> DBT
-  DBT --> G["BigQuery Gold Mart<br/>Star Schema"]
-  G --> L["Looker Studio"]
-```
+<p align="center">
+  <em>Hình 1. Kiến trúc tổng thể hệ thống NYC Taxi Data Engineering trên Google Cloud.</em>
+</p>
 
 ### Công nghệ sử dụng
 
