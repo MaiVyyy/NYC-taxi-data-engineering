@@ -44,10 +44,6 @@ Dữ liệu từ hai luồng được chuẩn hóa và tích hợp tại BigQuer
 
 ![NYC Taxi Data Engineering Architecture](images/architecture.png)
 
-<p align="center">
-  <em>Hình 1. Kiến trúc tổng thể hệ thống NYC Taxi Data Engineering trên Google Cloud.</em>
-</p>
-
 ### Công nghệ sử dụng
 
 | Nhóm | Công nghệ | Vai trò |
