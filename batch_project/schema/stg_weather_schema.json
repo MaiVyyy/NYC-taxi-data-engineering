@@ -1,0 +1,37 @@
+[
+  {
+    "mode": "NULLABLE",
+    "name": "time",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "temperature_2m",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "precipitation",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "wind_speed_10m",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "relative_humidity_2m",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "year",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "month",
+    "type": "INTEGER"
+  }
+]

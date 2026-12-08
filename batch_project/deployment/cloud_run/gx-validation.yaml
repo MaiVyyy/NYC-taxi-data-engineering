@@ -1,0 +1,55 @@
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  annotations:
+    run.googleapis.com/client-name: gcloud
+    run.googleapis.com/client-version: 576.0.0
+    run.googleapis.com/creator: 41.mainguyentuongvy@gmail.com
+    run.googleapis.com/lastModifier: 41.mainguyentuongvy@gmail.com
+    run.googleapis.com/operation-id: 30a138e5-bd95-45d5-8793-c0c9fca6a94b
+  creationTimestamp: '2026-07-18T15:27:46.290496Z'
+  generation: 1
+  labels:
+    cloud.googleapis.com/location: us-central1
+    run.googleapis.com/lastUpdatedTime: '2026-07-18T15:27:46.290496Z'
+  name: gx-validation
+  namespace: '975133603434'
+  resourceVersion: AAZXGJrxG5c
+  selfLink: /apis/run.googleapis.com/v1/namespaces/975133603434/jobs/gx-validation
+  uid: 6be4c245-0dc6-45f1-98b1-40994888ad95
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/client-name: gcloud
+        run.googleapis.com/client-version: 576.0.0
+        run.googleapis.com/execution-environment: gen2
+      labels:
+        client.knative.dev/nonce: tob_qid_fih
+    spec:
+      taskCount: 1
+      template:
+        spec:
+          containers:
+          - args:
+            - '2024'
+            - '1'
+            image: us-central1-docker.pkg.dev/project-10ac8fd3-a322-4114-ab1/nyc-taxi-repo/gx-validation:1.0.0
+            resources:
+              limits:
+                cpu: '1'
+                memory: 1Gi
+          maxRetries: 1
+          serviceAccountName: dbt-runner-sa@project-10ac8fd3-a322-4114-ab1.iam.gserviceaccount.com
+          timeoutSeconds: '1800'
+status:
+  conditions:
+  - status: 'True'
+    type: Ready
+  executionCount: 5
+  latestCreatedExecution:
+    completionStatus: EXECUTION_SUCCEEDED
+    completionTimestamp: '2026-07-21T05:50:50.081287Z'
+    creationTimestamp: '2026-07-21T05:49:21.840017Z'
+    name: gx-validation-nkqk5
+  observedGeneration: 1

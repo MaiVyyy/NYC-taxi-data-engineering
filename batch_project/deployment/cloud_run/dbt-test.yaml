@@ -1,0 +1,55 @@
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  annotations:
+    run.googleapis.com/client-name: gcloud
+    run.googleapis.com/client-version: 576.0.0
+    run.googleapis.com/creator: 41.mainguyentuongvy@gmail.com
+    run.googleapis.com/lastModifier: tramnguyen.25062005@gmail.com
+    run.googleapis.com/operation-id: c1e89f2c-8b34-409e-826e-a98a062e55c6
+  creationTimestamp: '2026-07-18T14:43:50.729730Z'
+  generation: 2
+  labels:
+    cloud.googleapis.com/location: us-central1
+    run.googleapis.com/lastUpdatedTime: '2026-07-21T08:56:20.116239Z'
+  name: dbt-test
+  namespace: '975133603434'
+  resourceVersion: AAZXIMDbSC0
+  selfLink: /apis/run.googleapis.com/v1/namespaces/975133603434/jobs/dbt-test
+  uid: 5b1ba3c9-9c03-4258-bdc8-0f8853623286
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/client-name: gcloud
+        run.googleapis.com/client-version: 576.0.0
+        run.googleapis.com/execution-environment: gen2
+      labels:
+        client.knative.dev/nonce: zuc_yib_qiz
+    spec:
+      taskCount: 1
+      template:
+        spec:
+          containers:
+          - env:
+            - name: DBT_COMMAND
+              value: test
+            image: us-central1-docker.pkg.dev/project-10ac8fd3-a322-4114-ab1/nyc-taxi-repo/dbt-nyc:1.1.0
+            resources:
+              limits:
+                cpu: '1'
+                memory: 1Gi
+          maxRetries: 1
+          serviceAccountName: dbt-runner-sa@project-10ac8fd3-a322-4114-ab1.iam.gserviceaccount.com
+          timeoutSeconds: '1800'
+status:
+  conditions:
+  - status: 'True'
+    type: Ready
+  executionCount: 6
+  latestCreatedExecution:
+    completionStatus: EXECUTION_SUCCEEDED
+    completionTimestamp: '2026-07-21T15:34:05.572879Z'
+    creationTimestamp: '2026-07-21T15:31:20.159516Z'
+    name: dbt-test-rp8qz
+  observedGeneration: 2

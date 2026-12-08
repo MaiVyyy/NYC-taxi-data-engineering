@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: staging
+    database: project-10ac8fd3-a322-4114-ab1
+    schema: nyc_taxi_staging
+    tables:
+      - name: stg_taxi_trips_clean
+      - name: stg_weather
+      - name: stg_holidays
+      - name: stg_taxi_lookup
+
+  - name: realtime
+    database: project-10ac8fd3-a322-4114-ab1
+    schema: nyc_taxi_realtime
+    tables:
+      - name: realtime_taxi_trips_latest

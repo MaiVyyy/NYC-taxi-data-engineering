@@ -1,0 +1,9 @@
+METADATA_PARSE_PASS
+METADATA_BUCKET: project-10ac8fd3-a322-4114-ab1-cdc
+METADATA_OBJECT: datastream/nyc-taxi-stream/public_taxi_trip_events/sample_cdc.avro
+AVRO_RECORD_COUNT: 2
+TRIP_IDS: demo-yellow-001, demo-green-001
+EVENT_IDS: 1, 2
+INVALID_RECORD_CHECK_PASS: trip_distance cannot be negative
+NORMALIZED_OUTPUT: /home/tramnguyen_25062005/nyc-taxi-streaming/dataflow/local_normalized_records.json
+LOCAL_PARSER_TEST_PASS

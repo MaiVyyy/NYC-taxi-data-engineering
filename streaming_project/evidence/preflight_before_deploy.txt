@@ -1,0 +1,37 @@
+========================================
+ DATAFLOW PREFLIGHT — NO DEPLOY
+========================================
+
+1. Source files
+PASS: stream_pipeline.py
+PASS: requirements.txt
+PASS: Python syntax
+
+2. Local test checkpoint
+PASS: DirectRunner
+
+3. Service account
+PASS: Dataflow service account
+
+4. Pub/Sub subscription
+PASS: Pub/Sub subscription
+
+5. Storage buckets
+PASS: CDC bucket
+PASS: Data Lake bucket
+
+6. BigQuery tables
+PASS: realtime_taxi_trips
+PASS: realtime_taxi_errors
+
+7. APIs
+PASS: dataflow.googleapis.com
+PASS: compute.googleapis.com
+PASS: pubsub.googleapis.com
+PASS: bigquery.googleapis.com
+PASS: storage.googleapis.com
+
+========================================
+PREFLIGHT_NO_COST_PASS
+No Dataflow job was submitted.
+========================================

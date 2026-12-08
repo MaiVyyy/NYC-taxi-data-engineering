@@ -1,0 +1,147 @@
+[
+  {
+    "mode": "REQUIRED",
+    "name": "service_type",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "vendor_id",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "pickup_datetime",
+    "type": "TIMESTAMP"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "dropoff_datetime",
+    "type": "TIMESTAMP"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "passenger_count",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "trip_distance",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "rate_code_id",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "store_and_fwd_flag",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "pickup_location_id",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "dropoff_location_id",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "payment_type",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "fare_amount",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "extra",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "mta_tax",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "tip_amount",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "tolls_amount",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "improvement_surcharge",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "total_amount",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "congestion_surcharge",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "airport_fee",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "duration_minutes",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "revenue_per_mile",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "REQUIRED",
+    "name": "is_airport_trip",
+    "type": "BOOLEAN"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "pickup_date",
+    "type": "DATE"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "year",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "REQUIRED",
+    "name": "month",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "pickup_borough",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "pickup_zone",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "pickup_service_zone",
+    "type": "STRING"
+  }
+]
