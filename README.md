@@ -36,6 +36,31 @@ Dự án tập trung giải quyết các vấn đề thường gặp trong một
 - **Hợp nhất Batch và Realtime:** hai nguồn không có business key chung. Một chuyến có thể được ghi nhận ở cả hai nguồn; luồng CDC còn có INSERT, UPDATE và DELETE nên không thể cộng trực tiếp các bản ghi.
 - **Vận hành có khả năng khôi phục:** pipeline cần hỗ trợ retry và xử lý lại dữ liệu, đồng thời hạn chế ghi trùng khi chạy lại.
 
+## 👨‍💻 Phần công việc đảm nhiệm
+
+Dự án được thực hiện bởi 2 thành viên. Tôi phụ trách hai phần chính: xử lý dữ liệu Batch và triển khai luồng CDC ban đầu.
+
+### 1. Batch Processing
+- Sử dụng **Dataproc và PySpark** để xử lý dữ liệu, chuyển đổi từ Bronze sang Silver và lưu trữ trên Cloud Storage.
+- Đưa dữ liệu từ Silver vào các bảng Staging trên **BigQuery**.
+- Thiết lập kiểm tra chất lượng dữ liệu bằng **Great Expectations**, kiểm tra số lượng bản ghi, tính đầy đủ và tính hợp lệ của dữ liệu.
+- Sử dụng **dbt** để xây dựng các mô hình chuyển đổi dữ liệu và tạo các bảng phân tích trong BigQuery Gold Mart.
+
+### 2. Streaming CDC – Giai đoạn khởi tạo
+- Thiết lập nguồn dữ liệu PostgreSQL trên **Cloud SQL** để mô phỏng hệ thống giao dịch.
+- Cấu hình **Datastream** để ghi nhận các thay đổi dữ liệu (CDC) và lưu dữ liệu vào Cloud Storage dưới định dạng Avro.
+- Sử dụng **Eventarc** để nhận sự kiện khi có tệp CDC mới được ghi vào Cloud Storage.
+- Triển khai **Cloud Run Publisher** để nhận thông tin tệp CDC và gửi metadata lên Pub/Sub, phục vụ bước xử lý tiếp theo.
+
+### 3. Phần công việc của thành viên còn lại
+- Thu thập dữ liệu và xây dựng Data Lake trên Cloud Storage.
+- Xây dựng luồng xử lý Realtime bằng **Pub/Sub và Dataflow**.
+- Đưa dữ liệu Realtime vào BigQuery.
+- Xây dựng mô hình dbt hợp nhất dữ liệu Batch và Realtime.
+- Xây dựng dashboard trực quan hóa dữ liệu bằng **Looker Studio**.
+
+> Các phần việc trên được phân chia theo trách nhiệm của từng thành viên và tích hợp thành nền tảng dữ liệu chung của dự án.
+
 ## 🏗️ 2. Kiến trúc hệ thống
 
 Hệ thống được thiết kế với hai luồng xử lý độc lập. **Batch Pipeline** phục vụ xử lý dữ liệu lịch sử từ NYC TLC, trong khi **Streaming CDC Pipeline (PoC)** tiếp nhận các thay đổi dữ liệu từ PostgreSQL mô phỏng.
